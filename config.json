@@ -701,12 +701,6 @@
       "slug": "lwsa",
       "name": "LWSA (Locaweb)",
       "brasil": true
-    },
-    {
-      "ats": "jobfy",
-      "slug": "firstdecision",
-      "name": "First Decision",
-      "brasil": true
     }
   ],
   "solidesTermos": [
@@ -725,17 +719,5 @@
       "slug": "opea",
       "name": "Opea"
     }
-  ],
-  "digaiTermos": [
-    "product designer",
-    "ux designer",
-    "ui/ux designer",
-    "ux researcher",
-    "designer de produto",
-    "design system",
-    "especialista de produtos",
-    "design ops",
-    "designops",
-    "coordenador de ux"
   ]
 }
