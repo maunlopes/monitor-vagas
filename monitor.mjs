@@ -82,12 +82,12 @@ const sources = {
     }));
   },
 
-  // Página de carreiras no Jobfy (um endereço por empresa; API pública).
+  // Página de carreiras no Jobfy (um endereço por empresa; API pública, form-urlencoded).
   async jobfy({ slug, name }) {
     const res = await fetch(`https://app.jobfy.pro/company_api/get_public_vacancies/${slug}`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: "{}",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: "skip=0&take=100",
       signal: AbortSignal.timeout(20_000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -154,7 +154,12 @@ const sources = {
   async digai({ term }) {
     const res = await fetch("https://lovelace-backup.digai.ai/api/v1/job-board/semantic-search", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        "origin": "https://jobs.digai.ai",
+        "referer": "https://jobs.digai.ai/",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      },
       body: JSON.stringify({ text: term }),
       signal: AbortSignal.timeout(20_000),
     });
